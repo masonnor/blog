@@ -6,7 +6,7 @@ import { iso, korean } from "../date";
 
 const posts = (await getCollection("posts")).sort((a, b) => +b.data.date - +a.data.date);
 ---
-<Base title="mason" description="옷 빌려주는 서비스 tetae를 만들면서 헤맨 이야기와 생각이 바뀐 순간들.">
+<Base title="mason" description="만들고, 헤매고, 생각이 바뀐 나의 이야기.">
   <h1 class="sr-only">글</h1>
   <ul class="posts">
     {posts.map(({ id, data }, i) => (

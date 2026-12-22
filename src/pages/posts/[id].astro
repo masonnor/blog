@@ -16,7 +16,7 @@ const { Content } = await render(post);
     <Image class="cover" src={cover} alt="" width={1600} loading="eager" />
     <h1>{title}</h1>
     <ul class="tags">{tags.map((tag) => <li>#{tag}</li>)}</ul>
-    <p class="by">mason · tetae를 만드는 개발자<time datetime={iso(date)}>{korean(date)}</time></p>
+    <p class="by">mason<time datetime={iso(date)}>{korean(date)}</time></p>
     <Content />
     <dl class="pairs turn">
       <div><dt>처음엔</dt><dd>{before}</dd></div>
