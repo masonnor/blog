@@ -1,0 +1,75 @@
+:root {
+  --ink: #1f2a37;
+  --body: #3b4858;
+  --soft: #66758a;
+  --line: #e3e8ee;
+  --wash: #f3f5f8;
+  --accent: #c2410c;
+}
+* { box-sizing: border-box; margin: 0; }
+body {
+  background: #fff;
+  color: var(--body);
+  font: 400 1.0625rem/1.75 "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+header, main { max-width: 74.5rem; margin-inline: auto; padding-inline: 1.25rem; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 2.25rem; }
+main { padding-bottom: 7rem; }
+a { color: inherit; text-underline-offset: 0.2em; }
+a:hover { color: var(--accent); }
+a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+header a { color: var(--ink); font-weight: 600; text-decoration: none; }
+.name { font-size: 1.5rem; font-weight: 700; }
+nav { display: flex; gap: 1.5rem; }
+h1, h2 { color: var(--ink); font-weight: 700; line-height: 1.4; text-wrap: balance; }
+p, dd, li { text-wrap: pretty; }
+img { display: block; max-width: 100%; height: auto; }
+time { font-variant-numeric: tabular-nums; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* 글 목록 */
+.posts { list-style: none; padding: 1.5rem 0 0; display: grid; gap: 1.75rem; }
+.posts li { position: relative; display: grid; grid-template-columns: 21.5rem 1fr; gap: 2rem; align-items: center; }
+.posts img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 1rem; }
+.posts h2 { font-size: 1.6rem; }
+.posts h2 a { text-decoration: none; }
+.posts h2 a::after { content: ""; position: absolute; inset: 0; } /* 그림까지 눌린다 */
+.posts p { margin-top: 0.9rem; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.posts .meta { display: flex; gap: 1.25rem; font-size: 0.875rem; font-weight: 600; color: var(--soft); }
+@media (max-width: 46rem) {
+  header { padding-block: 1.5rem; }
+  nav { gap: 1rem; }
+  .posts { gap: 3rem; padding-top: 0.5rem; }
+  .posts li { grid-template-columns: 1fr; gap: 1.1rem; }
+  .posts img { aspect-ratio: 16 / 9; }
+  .posts h2 { font-size: 1.4rem; }
+}
+
+/* 글 */
+article { max-width: 44rem; margin-inline: auto; }
+article img { width: 100%; border-radius: 1rem; }
+article h1 { margin-top: 2rem; font-size: clamp(1.8rem, 5.5vw, 2.6rem); }
+.tags { list-style: none; padding: 0; margin-top: 1rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.tags li { padding: 0.15rem 0.6rem; border-radius: 0.5rem; background: var(--wash); color: var(--soft); font-size: 0.875rem; font-weight: 500; }
+article .by { margin: 1.75rem 0 4.5rem; color: var(--ink); font-weight: 500; }
+.by time { display: block; color: var(--soft); font-size: 0.9375rem; font-weight: 400; }
+article > p { margin-top: 1.75rem; }
+article > p:has(> img) { margin-block: 2.5rem; }
+article strong { color: var(--ink); font-weight: 700; }
+article blockquote { margin-block: 4rem 2.5rem; padding-left: 1.1rem; border-left: 3px solid var(--ink); color: var(--ink); font-size: 1.3rem; font-weight: 700; line-height: 1.5; }
+.by + blockquote { margin-top: 0; }
+article h2 { margin-top: 4.5rem; font-size: 1.5rem; }
+article > ul:not(.tags) { margin-top: 1.25rem; padding-left: 1.2em; }
+article > ul:not(.tags) li + li { margin-top: 0.6rem; }
+article table { display: block; width: fit-content; max-width: 100%; overflow-x: auto; margin-block: 2.25rem; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+th, td { padding: 0.65rem 2rem 0.65rem 0; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+th { color: var(--soft); font-weight: 500; }
+td { color: var(--ink); }
+.pairs { margin-top: 1.75rem; }
+.pairs div { display: grid; grid-template-columns: 4.5rem 1fr; }
+.pairs div + div { margin-top: 0.35rem; }
+.pairs dt { color: var(--soft); }
+.turn { margin-top: 2.5rem; padding: 1.4rem 1.5rem; border-radius: 1rem; background: var(--wash); }
+.turn div:last-child :is(dt, dd) { color: var(--ink); font-weight: 700; }

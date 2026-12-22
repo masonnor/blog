@@ -1,0 +1,27 @@
+---
+import { getCollection, render } from "astro:content";
+import { Image } from "astro:assets";
+import Base from "../../layouts/Base.astro";
+import { iso, korean } from "../../date";
+
+export async function getStaticPaths() {
+  return (await getCollection("posts")).map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { title, date, tags, cover, excerpt, before, after } = post.data;
+const { Content } = await render(post);
+---
+<Base title={`${title} | mason`} description={excerpt}>
+  <article>
+    <Image class="cover" src={cover} alt="" width={1600} loading="eager" />
+    <h1>{title}</h1>
+    <ul class="tags">{tags.map((tag) => <li>#{tag}</li>)}</ul>
+    <p class="by">mason · tetae를 만드는 개발자<time datetime={iso(date)}>{korean(date)}</time></p>
+    <Content />
+    <dl class="pairs turn">
+      <div><dt>처음엔</dt><dd>{before}</dd></div>
+      <div><dt>지금은</dt><dd>{after}</dd></div>
+    </dl>
+    <p><a href="/">다른 글 보기</a></p>
+  </article>
+</Base>

@@ -1,0 +1,23 @@
+---
+import { getCollection } from "astro:content";
+import { Image } from "astro:assets";
+import Base from "../layouts/Base.astro";
+import { iso, korean } from "../date";
+
+const posts = (await getCollection("posts")).sort((a, b) => +b.data.date - +a.data.date);
+---
+<Base title="mason" description="옷 빌려주는 서비스 tetae를 만들면서 헤맨 이야기와 생각이 바뀐 순간들.">
+  <h1 class="sr-only">글</h1>
+  <ul class="posts">
+    {posts.map(({ id, data }, i) => (
+      <li>
+        <Image src={data.cover} alt="" width={800} loading={i < 3 ? "eager" : "lazy"} />
+        <div>
+          <h2><a href={`/posts/${id}/`}>{data.title}</a></h2>
+          <p>{data.excerpt}</p>
+          <p class="meta"><span>{data.group}</span><time datetime={iso(data.date)}>{korean(data.date)}</time></p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</Base>
