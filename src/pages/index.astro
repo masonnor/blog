@@ -8,6 +8,7 @@ const posts = (await getCollection("posts")).sort((a, b) => +b.data.date - +a.da
 ---
 <Base title="mason" description="만들고, 헤매고, 생각이 바뀐 나의 이야기.">
   <h1 class="sr-only">글</h1>
+  {posts.length === 0 && <p>첫 글을 쓰고 있어요. 그동안 <a href={`${import.meta.env.BASE_URL}about/`}>소개</a>를 읽어 주세요.</p>}
   <ul class="posts">
     {posts.map(({ id, data }, i) => (
       <li>
